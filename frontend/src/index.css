@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+/* Our own design values: Tailwind creates classes from these (bg-accent, text-ink, font-serif ...) */
+@theme {
+  --color-accent: #d4f57a;   /* lime green: buttons, highlighted words */
+  --color-ink: #090c08;      /* almost black: page background */
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-ink);
+  color: #eef2ea;
+  font-family: var(--font-sans);
+}
+
+/* Visible keyboard focus for links, buttons and inputs */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}

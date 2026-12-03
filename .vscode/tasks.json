@@ -1,0 +1,14 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      // Compiles vscode-extension/src/*.ts into vscode-extension/out/*.js before F5 starts.
+      "label": "compile extension",
+      "type": "shell",
+      "command": "npm run compile",
+      "options": { "cwd": "${workspaceFolder}/vscode-extension" },
+      "problemMatcher": "$tsc",
+      "group": "build"
+    }
+  ]
+}

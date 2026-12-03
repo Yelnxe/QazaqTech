@@ -1,0 +1,15 @@
+{
+  // Lets you press F5 with the WHOLE QazaqTech folder open in VS Code.
+  // (vscode-extension/.vscode/launch.json does the same when only that folder is open.)
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run QazaqTech Translator",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": ["--extensionDevelopmentPath=${workspaceFolder}/vscode-extension"],
+      "outFiles": ["${workspaceFolder}/vscode-extension/out/**/*.js"],
+      "preLaunchTask": "compile extension"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "name": "qazaqtech-translator",
+  "displayName": "QazaqTech Translator",
+  "description": "Translate selected English IT terms to Kazakh directly in VS Code",
+  "version": "1.2.0",
+  "publisher": "qazaqtech",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "qazaqtech.translate",
+        "title": "Translate to Kazakh",
+        "category": "QazaqTech"
+      },
+      {
+        "command": "qazaqtech.setApiUrl",
+        "title": "Set Backend URL",
+        "category": "QazaqTech"
+      },
+      {
+        "command": "qazaqtech.checkConnection",
+        "title": "Check Connection",
+        "category": "QazaqTech"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "qazaqtech.translate",
+          "when": "editorHasSelection",
+          "group": "9_qazaqtech"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "qazaqtech.translate",
+        "key": "ctrl+alt+k",
+        "mac": "cmd+alt+k",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "QazaqTech",
+      "properties": {
+        "qazaqtech.apiUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8080",
+          "markdownDescription": "Address of the QazaqTech Spring Boot backend, for example `http://127.0.0.1:8080`. Run **QazaqTech: Check Connection** after changing it."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0",
+    "@vscode/vsce": "^3.0.0"
+  }
+}
